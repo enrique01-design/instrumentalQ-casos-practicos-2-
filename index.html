@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa de Mayo Crítica: Instrumental -</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos generales y variables */
+        :root {
+            /* Variables de color estéticas y profesionales */
+            --primary-blue: #007bff;
+            --primary-dark: #1f3a68;
+            --bg-light: #f4f6f9;
+            --card-bg: #ffffff;
+            --success-color: #28a745; /* Verde moderno */
+            --error-color: #dc3545; /* Rojo moderno */
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #activity-container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Título */
+        h1 {
+            color: var(--primary-dark);
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        #activity-container > p {
+            color: #6c757d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        /* Escenario (Scenario Box) */
+        #scenario-box {
+            background-color: #e8f5ff; /* Tono azul muy claro para diferenciar */
+            border-left: 5px solid var(--primary-blue);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: left;
+            min-height: 120px;
+            transition: transform 0.3s;
+        }
+
+        #procedure-text {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--error-color); /* Rojo para acción crítica */
+            margin-bottom: 10px;
+        }
+
+        #task-description {
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        #task-description strong {
+            color: var(--primary-dark);
+        }
+
+        /* Opciones de respuesta */
+        #options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Dos columnas para opciones */
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option-button {
+            display: block;
+            width: 100%;
+            padding: 18px 20px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 10px;
+            background-color: var(--card-bg);
+            color: var(--primary-dark);
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s, transform 0.1s, box-shadow 0.3s;
+            text-align: left;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .option-button:hover:not(:disabled) {
+            background-color: #e9f5ff;
+            border-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+        }
+
+        .option-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Resultados (Feedback) */
+        #feedback-area {
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 12px;
+            min-height: 80px;
+            text-align: left;
+            transition: all 0.5s ease-in-out;
+            border-left: 6px solid transparent;
+        }
+
+        .correct {
+            background-color: #e8fff1;
+            border-left-color: var(--success-color);
+            color: var(--success-color);
+        }
+
+        .incorrect {
+            background-color: #fff0f0;
+            border-left-color: var(--error-color);
+            color: var(--error-color);
+        }
+        
+        #feedback-area strong {
+            font-size: 1.25em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        #feedback-area p {
+            margin: 5px 0;
+            color: var(--primary-dark);
+            font-size: 0.95em;
+        }
+
+        /* Puntuación */
+        #score-area {
+            font-size: 1.1em;
+            margin-top: 30px;
+            color: #6c757d;
+            font-weight: 600;
+            padding-top: 15px;
+            border-top: 1px dashed #ced4da;
+        }
+        
+        #score-area span {
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* Resultados Finales */
+        .final-results {
+            text-align: center;
+        }
+        
+        .final-results h2 {
+            font-size: 2.5em;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .final-results button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            background-color: var(--success-color) !important;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        
+        .final-results button:hover {
+            background-color: #1e7e34 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Media Queries para pantallas pequeñas */
+        @media (max-width: 600px) {
+            #activity-container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            #options-container {
+                grid-template-columns: 1fr; /* Una sola columna en móvil */
+            }
+            .option-button {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="activity-container">
+        <h1>Mesa de Mayo Crítica 🔪🩺</h1>
+        <p>Selecciona la pieza de instrumental más adecuada según el escenario clínico.</p>
+
+        <div id="scenario-box">
+            <div id="procedure-text"></div>
+            <div id="task-description"></div>
+        </div>
+
+        <div id="options-container">
+            </div>
+
+        <div id="feedback-area" style="display: none;"></div>
+
+        <div id="score-area">
+            Puntuación: <span id="correct-count">0</span> aciertos / <span id="total-count">0</span> totales
+        </div>
+    </div>
+
+    <script>
+        // --- Modelo de Datos: Escenarios Clínicos (10 Total) ---
+        const scenarioData = [
+            // --- Escenarios Originales (4) ---
+            {
+                id: 1,
+                procedure: "Colecistectomía (Vía Abierta)",
+                action: "Control de la arteria cística:",
+                requirement: "El cirujano necesita una pinza robusta y segura para realizar la hemostasia y ligar la arteria cística, un vaso de calibre medio-grueso.",
+                options: [
+                    { name: "Pinzas Halstead (Mosquito)", correct: false, justification: "Demasiado delicadas, solo para vasos pequeños; riesgo de hemorragia." },
+                    { name: "Pinzas de Pean / Pinzas de Kelly", correct: true, justification: "Instrumental de hemostasia de calibre medio, robusto y con cremallera segura, ideal para clamplaje vascular." },
+                    { name: "Separador de Deaver/Doyen", correct: false, justification: "Es un separador manual de pala, no tiene función de hemostasia." },
+                    { name: "Pinzas de disección Adson con dientes", correct: false, justification: "Pinza de aprehensión para piel, traumática y sin cremallera de hemostasia." }
+                ]
+            },
+            {
+                id: 2,
+                procedure: "Histerectomía Abdominal",
+                action: "Tracción del útero:",
+                requirement: "Se debe sujetar el fondo uterino para traccionarlo hacia arriba y exponer los ligamentos sin dañar la pared del órgano.",
+                options: [
+                    { name: "Pinzas Allis", correct: false, justification: "Sujeción firme y dentada, podría causar trauma excesivo o desgarro en el fondo uterino." },
+                    { name: "Pinzas de campo Backhaus", correct: false, justification: "Traumáticas, diseñadas solo para sujetar paños de campo; perforarían el órgano." },
+                    { name: "Histerolabo", correct: true, justification: "Un histerolabo es un tipo de pinza quirúrgica utilizada en ginecología para sujetar y manipular el útero" },
+                    { name: "Tijera de Metzenbaum", correct: false, justification: "Instrumento de corte y disección fina, no de sujeción." }
+                ]
+            },
+            {
+                id: 3,
+                procedure: "Sutura de Piel (Cierre de Laceración)",
+                action: "Aproximación de bordes:",
+                requirement: "El cirujano necesita sujetar los bordes de la piel con la mínima presión para realizar la sutura sin triturar el tejido.",
+                options: [
+                    { name: "Pinzas Kocher", correct: false, justification: "Extremadamente traumática y dentada, dejaría marcas y aplastaría el tejido, afectando la cicatrización." },
+                    { name: "Portaagujas de Mathieu", correct: false, justification: "Es para sujetar la aguja, no para aproximar la piel." },
+                    { name: "Pinzas de disección Adson sin dientes", correct: true, justification: "Pinza corta y fina, de agarre delicado, ideal para manipular bordes de piel con un trauma mínimo." },
+                    { name: "Separador Roux", correct: false, justification: "Separador manual de planos superficiales, no es apto para manipular o aproximar la piel." }
+                ]
+            },
+            {
+                id: 4,
+                procedure: "Neurocirugía (Profundidad)",
+                action: "Manipulación en canal estrecho:",
+                requirement: "Es necesario sujetar un pequeño vaso o estructura nerviosa en un canal óseo angosto y profundo, sin que el instrumental obstruya la visión.",
+                options: [
+                    { name: "Tijera de Mayo curva", correct: false, justification: "Instrumento robusto para tejido grueso, demasiado grande y obstructivo." },
+                    { name: "Pinza de disección en bayoneta", correct: true, justification: "Su diseño acodado desplaza el cuerpo del instrumento fuera de la línea de visión, ideal para cavidades profundas y angostas (como en el oído o neurocirugía)." },
+                    { name: "Pinza de disección acodada", correct: false, justification: "Aunque tiene ángulo, su diseño no es específico para la profundidad extrema de los canales óseos; es más superficial." },
+                    { name: "Separador Gelpi", correct: false, justification: "Separador automático para planos profundos, no una pinza de manipulación." }
+                ]
+            },
+            // --- Nuevas Afirmaciones (V/F convertidas en Múltiple Opción) (4) ---
+            {
+                id: 5,
+                procedure: "Colecistectomía / Uso de Pinzas",
+                action: "Afirmación V/F:",
+                requirement: "Las **Pinzas de Foerster** son el instrumental de elección para realizar la hemostasia de la arteria cística.",
+                options: [
+                    { name: "Falsa (Pinzas de Kelly/Crile)", correct: true, justification: "Correcto. Las Foerster son portaalgodones/sujeción delicada. Se requieren pinzas de hemostasia de una arteria mediana." },
+                    { name: "Verdadera", correct: false, justification: "Falso. Las pinzas de Foerster son atraumáticas/fenestradas, no aptas para el clamplaje arterial mayor; se requiere hemostasia (Kelly/Pean)." }
+                ]
+            },
+            {
+                id: 6,
+                procedure: "Histerectomía / Sujeción de Órgano",
+                action: "Afirmación V/F:",
+                requirement: "Se utilizan **Pinzas de Backhaus** para sujetar el útero antes de la sección.",
+                options: [
+                    { name: "Falsa (Histerolabos)", correct: true, justification: "Correcto. Las Backhaus son pinzas de campo (traumáticas) para paños. Para el útero se usan Histerolabos, que son pinzas específicas de ginecología." },
+                    { name: "Verdadera", correct: false, justification: "Falso. Las Backhaus tienen puntas afiladas y perforarían el útero; su uso es para paños estériles." }
+                ]
+            },
+            {
+                id: 7,
+                procedure: "Apendicectomía / Exposición",
+                action: "Afirmación V/F:",
+                requirement: "Se utiliza el **Separador de Balfour** para la exposición porque es un separador abdominal estático.",
+                options: [
+                    { name: "Verdadera", correct: true, justification: "Correcto. El Balfour es un separador abdominal autoestático (fijo) que proporciona una excelente exposición de la cavidad abdominal en laparotomías como la apendicectomía." },
+                    { name: "Falsa", correct: false, justification: "Falso. La afirmación es correcta. El Balfour es ideal para esta función estática en cirugías abdominales." }
+                ]
+            },
+            {
+                id: 8,
+                procedure: "Debridamiento / Corte General",
+                action: "Afirmación V/F:",
+                requirement: "El **Bisturí Láser** es un tipo de instrumental de corte de uso general en la limpieza y debridamiento de heridas.",
+                options: [
+                    { name: "Falsa (Bisturí de Hoja/Tijeras Mayo)", correct: true, justification: "Correcto. El Bisturí Láser es de uso especializado (neurocirugía, y cirugía ocular). El de uso general es el bisturí de hoja desechable o las tijeras Mayo." },
+                    { name: "Verdadera", correct: false, justification: "Falso. El Láser es especializado. El bisturí de hoja desechable es el de uso general más común." }
+                ]
+            },
+            // --- Escenarios de Detección de Fallos (2) ---
+            {
+                id: 9,
+                procedure: "Apendicectomía / Error Común",
+                action: "Detección de Fallo:",
+                requirement: "Se usan **Pinzas de Disección con dientes** para sujetar firmemente la base del apéndice antes de cortarlo.",
+                options: [
+                    { name: "Allis o Babcock (Aprehensión atraumática)", correct: true, justification: "Fallo. Las pinzas con dientes causan trauma tisular excesivo y podrían desgarrar el apéndice. La corrección es usar Allis o Babcock, que sujetan de forma segura sin dañar gravemente la estructura." },
+                    { name: "Pinzas Kocher (Hemostasia fuerte)", correct: false, justification: "Fallo. Kocher también es traumática y dentada. Se requiere aprehensión atraumática como Allis o Babcock." }
+                ]
+            },
+            {
+                id: 10,
+                procedure: "Toracotomía / Hemostasia de Vaso",
+                action: "Detección de Fallo:",
+                requirement: "Se usan **Pinzas de Halsted (Mosquito)** para realizar la hemostasia de una arteria pulmonar de mediano calibre.",
+                options: [
+                    { name: "Halsted es correcta para todos los vasos.", correct: false, justification: "Fallo. Las Halsted son para vasos pequeños. Se necesita hemostasia más robusta (Kelly o Crile) para arterias de mediano calibre, garantizando una oclusión firme." },
+                    { name: "Kelly o Crile (Hemostasia robusta)", correct: true, justification: "Fallo. Las Halsted son para hemostasia muy fina. La corrección es utilizar pinzas más robustas y seguras como Kelly o Crile, adecuadas para una arteria de mediano calibre." }
+                ]
+            }
+        ]; 
+
+        // --- Variables de Estado y Funciones (Mantenidas) ---
+        let availableScenarios = [];
+        let currentScenario = null;
+        let scoreCorrect = 0;
+        let scoreTotal = 0;
+        const totalScenariosCount = scenarioData.length; 
+        const AUTOPASS_DELAY = 3000;
+
+        function initializeScenarios() {
+            availableScenarios = shuffleArray(scenarioData.slice());
+            scoreCorrect = 0;
+            scoreTotal = 0;
+            document.getElementById('total-count').textContent = totalScenariosCount;
+            updateScoreDisplay();
+            loadNewScenario();
+        }
+
+        function loadNewScenario() {
+            if (availableScenarios.length === 0) {
+                showFinalResults();
+                return;
+            }
+
+            document.getElementById('feedback-area').style.display = 'none';
+            document.getElementById('feedback-area').className = ''; 
+
+            currentScenario = availableScenarios.shift(); 
+            document.getElementById('procedure-text').textContent = currentScenario.action;
+            document.getElementById('task-description').innerHTML = `<strong>Procedimiento:</strong> ${currentScenario.procedure}<br><strong>Requisito Crítico:</strong> ${currentScenario.requirement}`;
+            
+            displayOptions(shuffleArray(currentScenario.options));
+
+            const buttons = document.querySelectorAll('.option-button');
+            buttons.forEach(btn => btn.disabled = false);
+             
+            updateScoreDisplay();
+        }
+
+        function displayOptions(options) {
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'option-button';
+                button.textContent = option.name;
+                button.onclick = () => checkAnswer(option);
+                container.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedOption) {
+            scoreTotal++; 
+             
+            const feedbackArea = document.getElementById('feedback-area');
+            const buttons = document.querySelectorAll('.option-button');
+
+            buttons.forEach(btn => btn.disabled = true);
+
+            let feedbackHTML = '';
+            
+            if (selectedOption.correct) {
+                scoreCorrect++;
+                feedbackArea.className = 'correct';
+                feedbackHTML = `<strong>✅ ¡Correcto! ${selectedOption.name}</strong><p>Siguiente escenario en ${AUTOPASS_DELAY/1000}s...</p><p>Justificación: ${selectedOption.justification}</p>`;
+                
+                // Resaltar la opción correcta seleccionada
+                buttons.forEach(btn => {
+                    if (btn.textContent === selectedOption.name) {
+                        btn.style.backgroundColor = '#d4edda'; // Color de éxito
+                        btn.style.borderColor = '#28a745';
+                    }
+                });
+
+            } else {
+                feedbackArea.className = 'incorrect';
+                 
+                const correctOption = currentScenario.options.find(opt => opt.correct);
+                
+                // Resaltar las opciones para la retroalimentación
+                buttons.forEach(btn => {
+                    if (btn.textContent === selectedOption.name) {
+                        btn.style.backgroundColor = '#f7d7da'; // Color de fallo
+                        btn.style.borderColor = '#dc3545';
+                    }
+                    if (btn.textContent === correctOption.name) {
+                        btn.style.backgroundColor = '#d4edda'; // Color de éxito
+                        btn.style.borderColor = '#28a745';
+                    }
+                });
+
+                feedbackHTML = `<strong>❌ Error. Opción seleccionada: ${selectedOption.name}</strong><p>Siguiente escenario en ${AUTOPASS_DELAY/1000}s...</p><p>Justificación: ${selectedOption.justification}</p><p><strong>La respuesta correcta era ${correctOption.name}:</strong> ${correctOption.justification}</p>`;
+            }
+             
+            feedbackArea.innerHTML = feedbackHTML;
+            feedbackArea.style.display = 'block';
+             
+            updateScoreDisplay();
+
+            setTimeout(loadNewScenario, AUTOPASS_DELAY); 
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('correct-count').textContent = scoreCorrect;
+            document.getElementById('total-count').textContent = totalScenariosCount; 
+        }
+
+        function showFinalResults() {
+            const container = document.getElementById('activity-container');
+            container.innerHTML = `
+                <div class="final-results">
+                    <h2>🎉 ¡Misión Cumplida! 🎉</h2>
+                    <p style="font-size: 1.2em;">Has completado los ${totalScenariosCount} escenarios de la Mesa de Mayo Crítica.</p>
+                    <p style="font-size: 1.6em; font-weight: 700; color: var(--primary-dark);">Puntuación Final: <span style="color: var(--success-color);">${scoreCorrect}</span> / ${totalScenariosCount}</p>
+                    <p style="margin-top: 25px;">Tu capacidad para asociar el instrumental con la función quirúrgica es clave para la seguridad del paciente. ¡Sigue practicando!</p>
+                    <button class="next-btn" onclick="location.reload()">Reiniciar Actividad</button>
+                </div>
+            `;
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        document.addEventListener('DOMContentLoaded', initializeScenarios);
+
+    </script>
+</body>
+</html>
